@@ -1,0 +1,1522 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mémoire ВКР — contrôle de conformité ГОСТ</title>
+<style>
+  :root{
+    --ink:#101b26; --ink-2:#3d4c5a; --muted:#6b7a88; --line:#dfe5eb;
+    --paper:#f7f5f0; --card:#ffffff; --navy:#1f3a5f; --navy-2:#2c4f7c;
+    --gold:#b8860b; --green:#1f7a4d; --red:#b02a2a; --orange:#c05621;
+    --shadow:0 1px 2px rgba(16,27,38,.05), 0 8px 28px rgba(16,27,38,.07);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased;line-height:1.5}
+  a{color:var(--navy)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  header{border-bottom:1px solid var(--line);background:rgba(247,245,240,.9);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20}
+  .bar{display:flex;align-items:center;gap:14px;height:64px}
+  .mark{width:34px;height:34px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;
+        font-family:Georgia,serif;font-size:18px;font-weight:700;letter-spacing:.02em}
+  .brand{font-weight:650;font-size:16px;letter-spacing:.01em}
+  .brand small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+  .grow{flex:1}
+  .pill{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--ink-2)}
+  .pill b{color:var(--navy)}
+
+  .hero{padding:46px 0 26px}
+  .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-size:40px;line-height:1.12;margin:10px 0 12px;letter-spacing:-.01em}
+  .lede{max-width:640px;color:var(--ink-2);font-size:16px;margin:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chip{font-size:12.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 11px}
+
+  .grid{display:grid;grid-template-columns:1.02fr .98fr;gap:20px;padding-bottom:10px}
+  @media(max-width:920px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .card-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .card-h h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+  .card-b{padding:16px}
+
+  .drop{position:relative;border:1.5px dashed #cfd8e1;border-radius:10px;transition:.15s}
+  .drop.over{border-color:var(--navy);background:#f2f6fb}
+  textarea#txt{width:100%;min-height:330px;border:0;outline:0;resize:vertical;padding:14px;border-radius:10px;
+    font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.62;color:var(--ink);background:transparent}
+  .meta{display:flex;gap:14px;font-size:12px;color:var(--muted);padding:0 4px 10px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 14px;font-size:13.5px;
+       cursor:pointer;transition:.15s;font-weight:550}
+  .btn:hover{border-color:#b9c6d3;background:#fbfcfd}
+  .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
+  .btn.primary:hover{background:var(--navy-2)}
+  .btn:disabled{opacity:.55;cursor:not-allowed}
+  .btn.small{padding:6px 10px;font-size:12.5px}
+  .spacer{flex:1}
+  .hint{font-size:11.5px;color:var(--muted)}
+
+  .empty{padding:44px 18px;text-align:center;color:var(--muted)}
+  .empty .glyph{font-family:Georgia,serif;font-size:44px;color:#c9d3dd;line-height:1}
+  .empty p{margin:10px 0 0;font-size:13.5px}
+
+  .scoreRow{display:flex;gap:18px;align-items:center}
+  .ring{--v:0;width:104px;height:104px;border-radius:50%;flex:none;display:grid;place-items:center;
+    background:conic-gradient(var(--col,#b9c6d3) calc(var(--v)*1%),#eef1f5 0)}
+  .ring .in{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;flex-direction:column}
+  .ring .n{font-size:28px;font-weight:750;line-height:1;letter-spacing:-.02em}
+  .ring .d{font-size:10.5px;color:var(--muted);margin-top:3px}
+  .grade{font-size:17px;font-weight:650;margin:0 0 4px}
+  .gradeSub{font-size:13px;color:var(--muted);margin:0}
+
+  .bars{margin-top:18px;display:grid;gap:9px}
+  .barRow{display:grid;grid-template-columns:104px 1fr 46px;gap:10px;align-items:center;font-size:12.5px;color:var(--ink-2)}
+  .track{height:7px;background:#eef1f5;border-radius:999px;overflow:hidden}
+  .fill{height:100%;border-radius:999px;background:var(--navy);width:0;transition:width .5s ease}
+  .barRow .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+  .stat b{display:block;font-size:16px;letter-spacing:-.01em}
+  .stat span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+
+  .tblWrap{margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:268px}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th{position:sticky;top:0;background:var(--navy);color:#fff;text-align:left;padding:8px 9px;font-weight:600;font-size:11.5px;
+     text-transform:uppercase;letter-spacing:.05em}
+  td{padding:7px 9px;border-bottom:1px solid #edf1f5;color:var(--ink-2);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  td.no{color:var(--red);font-weight:650}
+  td.yes{color:var(--green)}
+
+  .issues{margin-top:16px;display:grid;gap:8px;max-height:300px;overflow:auto;padding-right:2px}
+  .issue{border:1px solid var(--line);border-left:3px solid var(--muted);border-radius:8px;padding:9px 11px;background:#fff}
+  .issue.high{border-left-color:var(--red)} .issue.medium{border-left-color:var(--orange)} .issue.low{border-left-color:#9aa8b5}
+  .issue .t{font-size:13px;font-weight:600;margin:0 0 3px}
+  .issue .f{font-size:12px;color:var(--muted);margin:0}
+  .tag{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;padding:2px 6px;border-radius:4px;
+       margin-right:6px;font-weight:700;vertical-align:1px}
+  .tag.high{background:#fdecec;color:var(--red)} .tag.medium{background:#fdf0e6;color:var(--orange)}
+  .tag.low{background:#eef1f5;color:#5c6b79}
+
+  .summary{margin-top:16px;display:grid;gap:6px;font-size:13px;color:var(--ink-2)}
+  .summary b{color:var(--ink)}
+  .export{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+  .plans{padding:44px 0 10px}
+  .plans h2{font-family:Georgia,serif;font-size:26px;margin:0 0 6px}
+  .plans p.sub{color:var(--muted);margin:0 0 20px;font-size:14px}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:820px){.cards{grid-template-columns:1fr}}
+  .plan{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .plan.featured{border-color:var(--navy);box-shadow:0 8px 30px rgba(31,58,95,.12)}
+  .plan h3{margin:0 0 2px;font-size:15px}
+  .plan .price{font-family:Georgia,serif;font-size:30px;margin:8px 0 2px}
+  .plan .price small{font-size:13px;color:var(--muted);font-family:inherit}
+  .plan ul{list-style:none;padding:0;margin:12px 0 16px;font-size:13px;color:var(--ink-2);display:grid;gap:6px}
+  .plan li:before{content:"—";color:var(--gold);margin-right:8px}
+  .plan .btn{width:100%;justify-content:center;text-align:center}
+
+  .keybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  input#key{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;width:210px;font-family:ui-monospace,Consolas,monospace;letter-spacing:.04em}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+
+  .modal{position:fixed;inset:0;background:rgba(16,27,38,.55);display:none;align-items:flex-start;justify-content:center;z-index:80;padding:22px;overflow:auto}
+  .modal.on{display:flex}
+  .modal .box{background:#fff;border-radius:16px;max-width:480px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(16,27,38,.28);margin:auto}
+  .modal h3{margin:0 0 3px;font-size:17px}
+  .payBox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px;background:#fbfcfd}
+  .payLbl{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);font-weight:700}
+  .payNum{font-size:20px;font-weight:700;letter-spacing:.03em;margin:5px 0 2px;font-variant-numeric:tabular-nums}
+  .payAmt{font-size:13px;color:var(--ink-2)}
+  .payRef{margin:16px 0 12px;font-size:13px;background:#fff8e8;border:1px solid #f0e0b8;border-radius:9px;padding:10px 12px}
+  .payRef b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.05em}
+  .modal a.btn{display:inline-block;text-decoration:none;text-align:center}
+
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--muted);font-size:12.5px}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;
+    padding:11px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .hidden{display:none!important}
+.q{margin:.15rem 0 .3rem;padding-left:.6rem;border-left:2px solid #c9d3e6;color:#4a5568;font-size:.86rem;font-style:italic}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#101a33">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="mark">М</div>
+    <div class="brand">Mémoire ВКР<small>Contrôle ГОСТ 7.32-2017 · ВКР</small></div>
+    <div class="grow"></div>
+    <div class="pill" id="quotaPill">Essai : <b id="quotaLeft">3</b> contrôles</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="kicker">Contrôle automatique du manuscrit</div>
+    <h1>Votre chapitre est-il conforme<br>avant de le rendre ?</h1>
+    <p class="lede">Collez un chapitre ou déposez un fichier Word : l'application vérifie les conclusions de chapitre et la conclusion générale,
+      l'appareil de notes, la bibliographie, le registre et la terminologie russe, puis rend un rapport daté.</p>
+    <div class="chips">
+      <span class="chip">Conclusion à la fin de chaque chapitre</span>
+      <span class="chip">Notes complètes, jamais « Ibid. »</span>
+      <span class="chip">УК РФ · УПК РФ · статья · часть</span>
+      <span class="chip">Registre impersonnel</span>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-h"><h2>Texte à contrôler</h2><div class="grow"></div><span class="hint" id="fileName">aucun fichier</span></div>
+      <div class="card-b">
+        <div class="drop" id="drop">
+          <textarea id="txt" placeholder="Collez ici le chapitre, ou déposez un fichier .docx…&#10;&#10;Le contrôle porte sur la forme : structure, conclusion par chapitre, notes, bibliographie, style, terminologie."></textarea>
+        </div>
+        <div class="meta"><span id="countWords">0 mot</span><span id="countChars">0 caractère</span><span id="countParas">0 paragraphe</span></div>
+        <div class="toolbar">
+          <button class="btn primary" id="run">Analyser le texte</button>
+          <button class="btn" id="pick">Importer un .docx</button>
+          <button class="btn" id="sample">Exemple</button>
+          <button class="btn" id="clear">Effacer</button>
+          <div class="spacer"></div>
+          <span class="hint">Ctrl + Entrée</span>
+        </div>
+        <input type="file" id="file" accept=".docx,.txt,.md" class="hidden">
+        <div class="keybar">
+          <input id="key" placeholder="Clé de licence MVR-…">
+          <button class="btn small" id="activate">Activer</button>
+          <span class="hint" id="keyState"></span>
+        </div>
+        <div class="note">Démonstration : la clé <code>DEMO2026</code> débloque le contrôle illimité.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Rapport</h2><div class="grow"></div><span class="hint" id="stamp"></span></div>
+      <div class="card-b" id="out">
+        <div class="empty" id="emptyState">
+          <div class="glyph">§</div>
+          <p>Aucun contrôle lancé.<br>Le rapport apparaît ici : note sur 100, tableau par paragraphe, points à corriger.</p>
+        </div>
+        <div id="result" class="hidden">
+          <div class="scoreRow">
+            <div class="ring" id="ring"><div class="in"><div class="n" id="scoreN">0</div><div class="d">/ 100</div></div></div>
+            <div>
+              <p class="grade" id="grade">—</p>
+              <p class="gradeSub" id="gradeSub">—</p>
+            </div>
+          </div>
+          <div class="bars" id="bars"></div>
+          <div class="stats" id="stats"></div>
+          <div class="tblWrap"><table><thead><tr><th>Réf.</th><th>Section</th><th>Mots</th><th>Conclusion</th><th>Notes</th><th>Points</th></tr></thead><tbody id="rows"></tbody></table></div>
+          <div class="summary" id="summary"></div>
+          <div class="issues" id="issues"></div>
+          <div class="export">
+            <button class="btn primary" id="dl">Télécharger le rapport (.docx)</button>
+            <button class="btn" id="print">Version imprimable</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plans">
+    <h2>Tarifs</h2>
+    <p class="sub">Le contrôle est vendu à l'usage ou à l'abonnement. Aucune donnée de manuscrit n'est conservée : tout s'exécute dans le navigateur.</p>
+    <div class="cards">
+      <div class="plan">
+        <h3>Essai</h3>
+        <div class="price">0 €</div>
+        <ul><li>3 contrôles</li><li>Rapport Word complet</li><li>Sans inscription</li></ul>
+        <button class="btn" onclick="document.getElementById('txt').focus()">Commencer</button>
+      </div>
+      <div class="plan featured">
+        <h3>Étudiant</h3>
+        <div class="price">12 € <small>/ mois</small></div><div class="hint" style="margin:-6px 0 10px">1 000 ₽ · 120 000 GNF</div>
+        <ul><li>Contrôles illimités</li><li>Chapitres jusqu'à 40 000 mots</li><li>Rapport daté pour le directeur</li><li>Résiliable en un clic</li></ul>
+        <button class="btn primary" id="buy1">Payer et recevoir une clé</button>
+      </div>
+      <div class="plan">
+        <h3>Cabinet / faculté</h3>
+        <div class="price">29 € <small>/ mois</small></div><div class="hint" style="margin:-6px 0 10px">2 400 ₽ · 290 000 GNF</div>
+        <ul><li>5 postes</li><li>Modèles de normes personnalisés</li><li>Historique des contrôles</li></ul>
+        <button class="btn" id="buy2">Payer 5 postes</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer><div class="wrap">Edit By Idrisdev2027</div></footer>
+<div class="modal" id="payModal">
+  <div class="box">
+    <div style="display:flex;align-items:flex-start;gap:12px">
+      <div style="flex:1">
+        <h3 id="payTitle">Paiement</h3>
+        <div class="hint">Choisissez le canal, indiquez la référence, envoyez la preuve.</div>
+      </div>
+      <button class="btn small" id="payClose">Fermer</button>
+    </div>
+    <div id="payBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   Memoire VKR — moteur de contrôle de conformité ГОСТ / ВКР
+   Pur JavaScript, aucune dépendance. Fonctionne dans le navigateur
+   et sous Node (pour les tests).
+   ===================================================================== */
+(function (root) {
+  "use strict";
+
+  const SECRET = "MVR-GOST-2026";
+  const FREE_TRIES = 3;
+
+  /* --------------------------------------------------------- licence -- */
+  function fnv(str) {
+    let h = 0x811c9dc5;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h + ((h << 1) + (h << 4) + (h << 7) + (h << 8) + (h << 24))) >>> 0;
+    }
+    return h >>> 0;
+  }
+  var PLANS = { E: "Étudiant", C: "Cabinet", T: "Essai" };
+
+  function checksum(body) {
+    return fnv(SECRET + body).toString(16).toUpperCase().padStart(8, "0").slice(-4);
+  }
+
+  function makeKey(plan, month, year) {
+    plan = String(plan || "E").toUpperCase();
+    if (!PLANS[plan]) plan = "E";
+    var d = new Date();
+    var mm = String(parseInt(month, 10) || (d.getMonth() + 1)).padStart(2, "0");
+    var yy = String(((parseInt(year, 10) || d.getFullYear()) % 100)).padStart(2, "0");
+    var hex = "", abc = "0123456789ABCDEF";
+    for (var i = 0; i < 4; i++) hex += abc[Math.floor(Math.random() * 16)];
+    return "MVR-" + plan + mm + yy + "-" + hex + "-" + checksum(plan + mm + yy + hex);
+  }
+
+  function keyInfo(raw) {
+    var k = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (!k) return { ok: false, reason: "empty" };
+    var m = /^MVR-([ECT])(\d{2})(\d{2})-([0-9A-F]{4})-([0-9A-F]{4})$/.exec(k);
+    if (!m) return { ok: false, reason: "format", key: k };
+    var plan = m[1], mm = parseInt(m[2], 10), yy = parseInt(m[3], 10);
+    if (mm < 1 || mm > 12) return { ok: false, reason: "format", key: k };
+    if (checksum(plan + m[2] + m[3] + m[4]) !== m[5]) return { ok: false, reason: "checksum", key: k };
+    var year = 2000 + yy;
+    var expires = new Date(year, mm, 0, 23, 59, 59);
+    var now = new Date();
+    var days = Math.ceil((expires.getTime() - now.getTime()) / 86400000);
+    return { ok: true, key: k, plan: plan, planLabel: PLANS[plan], month: mm, year: year,
+             expires: expires, expired: now > expires, daysLeft: days > 0 ? days : 0 };
+  }
+
+  function validKey(key) {
+    var i = keyInfo(key);
+    return i.ok && !i.expired;
+  }
+
+  /* ----------------------------------------------------------- texte -- */
+  const L = "\\p{L}";
+  const NOTL = "[^\\p{L}]";
+  const HEAD_PAT = new RegExp(
+    "^(введение|заключение|список|библиограф|оглавление|содержание|приложени|" +
+    "introduction|conclusion|bibliograph|sommaire|table des mati|r[ée]f[ée]rences|annexe)", "iu");
+  const CHAP_PAT = new RegExp("^(глава|chapitre|partie|раздел|section)(?!" + L + ")", "iu");
+  const NUM_HEAD = /^\d+(?:\.\d+){0,3}\.?\s+\S/;
+  const SENT_END = /[.!?…:;»"]\s*$/;
+
+  function normText(t) {
+    t = String(t || "").replace(/\r\n?/g, "\n");
+    t = t.replace(/\u00a0/g, " ").replace(/\ufeff/g, "");
+    t = t.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+    return t.trim();
+  }
+
+  function isHeading(line) {
+    const s = line.trim().replace(/[ .:]+$/, "");
+    if (!s || s.length > 170) return false;
+    if (HEAD_PAT.test(s) || CHAP_PAT.test(s)) return true;
+    if (NUM_HEAD.test(s) && s.split(/\s+/).length <= 14 && !/\.$/.test(s)) return true;
+    const letters = s.replace(/[^\p{L}]/gu, "");
+    if (letters.length > 2 && letters === letters.toUpperCase() && s.split(/\s+/).length <= 12) return true;
+    return false;
+  }
+
+  function splitBlocks(text) {
+    const blocks = [];
+    let cur = "";
+    for (const raw of text.split("\n")) {
+      const line = raw.trim();
+      if (!line) { if (cur) { blocks.push(cur); cur = ""; } continue; }
+      if (isHeading(line)) {
+        if (cur) { blocks.push(cur); cur = ""; }
+        blocks.push(line);
+        continue;
+      }
+      if (!cur) cur = line;
+      else if (SENT_END.test(cur) && cur.length > 60) { blocks.push(cur); cur = line; }
+      else cur = cur + " " + line;
+    }
+    if (cur) blocks.push(cur);
+    return blocks;
+  }
+
+  const CONC = new RegExp(
+    "(таким образом|следовательно|в итоге|подводя итог|отсюда следует|резюмируя|" +
+    "ainsi(?!" + L + ")|en conclusion|il en ressort|on retient|en d[ée]finitive|" +
+    "par cons[ée]quent|au total|il ressort|on peut retenir|en somme)", "giu");
+
+  const NOTE_MARK = /\[\d{1,3}\]|[\u00b9\u00b2\u00b3\u2074-\u2079]|\(\d{1,3}\)|сноск|примеч|note\s*\d/giu;
+  const FIRST_PERSON = new RegExp(
+    "(?<!\\p{L})(je|j'|me|moi|nous|notre|nos|я|меня|мы|наш|наша|наше|наши)(?!\\p{L})", "giu");
+
+  const BANNED = [
+    [new RegExp("dans ce (chapitre|paragraphe|point)" + NOTL + "{0,40}nous", "iu"), "Formule d'annonce"],
+    [new RegExp("nous allons (voir|examiner|étudier|etudier|montrer)|nous verrons", "iu"), "Formule d'annonce"],
+    [new RegExp("il convient de noter|force est de constater|il est important de souligner", "iu"), "Formule creuse"],
+    [new RegExp("в данном (параграфе|разделе|пункте)" + NOTL + "{0,40}рассмотрим", "iu"), "Formule d'annonce"],
+    [new RegExp("необходимо отметить|стоит отметить|важно отметить|как известно", "iu"), "Formule creuse"],
+    [new RegExp("non seulement" + NOTL + "{0,80}mais aussi", "iu"), "Balancement non seulement… mais aussi"],
+    [new RegExp("не только" + NOTL + "{0,80}но и", "iu"), "Balancement non seulement… mais aussi"]
+  ];
+
+  const SUPERL = new RegExp(
+    "(?<!" + L + ")(meilleur|le plus|extr[êe]mement|absolument|r[ée]volutionnaire|incontournable|" +
+    "crucial|fondamental|colossal|exceptionnel|важнейш\\p{L}*|уникальн\\p{L}*|колоссальн\\p{L}*|" +
+    "революционн\\p{L}*|исключительн\\p{L}*)(?!" + L + ")", "giu");
+
+  const METAPHOR = new RegExp("(pierre angulaire|colonne vert[ée]brale|moteur de la|levier essentiel|" +
+    "краеугольн\\p{L}+ камень|локомотив)", "giu");
+
+  const UK_LOWER = new RegExp("(?<!" + L + ")(ук|упк)\\s+рф(?!" + L + ")", "giu");
+  const BIB_YEAR = /\b(19|20)\d{2}\b/;
+  const BIB_PAGE = /(с\.|С\.|p\.|pp\.|S\.)\s*\d|\d+\s*(с|p|S)\./;
+  const BIB_BAD = /^\s*(?:\d+[.)]\s*)?(ibid|там же|op\. cit|idem)/i;
+
+  function sentences(p) {
+    const parts = p.trim().split(/(?<=[.!?…])\s+(?=[«"(]?[A-ZÀ-ÝА-ЯЁ])/u);
+    return parts.map(s => s.trim()).filter(Boolean);
+  }
+
+  const WORDS = /[A-Za-zÀ-ÿА-Яа-яЁё0-9'’-]+/gu;
+
+  function checkPara(p) {
+    const words = (p.match(WORDS) || []).length;
+    const sents = sentences(p);
+    const tail = p.slice(-460);
+    let last = null, m;
+    CONC.lastIndex = 0;
+    while ((m = CONC.exec(tail)) !== null) { last = m; if (m.index === CONC.lastIndex) CONC.lastIndex++; }
+    const hasConc = !!last;
+    const concLen = last ? tail.length - last.index : 0;
+    const longS = sents.filter(s => s.split(/\s+/).length > 45).length;
+    const fp = (p.match(FIRST_PERSON) || []).length;
+    const banned = [];
+    for (const [re, lbl] of BANNED) { re.lastIndex = 0; if (re.test(p)) banned.push(lbl); }
+    const sup = (p.match(SUPERL) || []).length;
+    const meta = (p.match(METAPHOR) || []).length;
+    const uk = (p.match(UK_LOWER) || []).length;
+    const notes = (p.match(NOTE_MARK) || []).length;
+    return { words, sentences: sents.length, avg: sents.length ? +(words / sents.length).toFixed(1) : 0,
+             notes, conclusion: hasConc, conclusionLen: concLen, longSentences: longS,
+             firstPerson: fp, banned, superlatives: sup, metaphors: meta, ukLower: uk > 0 };
+  }
+
+  /* --------------------------------------------------------- analyse -- */
+  function analyze(input, filename) {
+    let text = normText(input);
+    if (!text) return { error: "Le texte est vide." };
+    let fnCount = 0;
+    const fmark = text.indexOf("§NOTES§");
+    if (fmark >= 0) {
+      const fnBlock = text.slice(fmark + 7);
+      text = text.slice(0, fmark).trim();
+      fnCount = fnBlock.split("\n").map(function (s) { return s.trim(); }).filter(function (s) { return s.length > 3; }).length;
+    }
+    const blocks = splitBlocks(text);
+
+    const cyr = (text.match(/[А-Яа-яЁё]/g) || []).length;
+    const lat = (text.match(/[A-Za-zÀ-ÿ]/g) || []).length;
+    const lang = (cyr > lat * 0.4 && cyr > 60) ? "ru" : "fr";
+
+    const items = [];
+    let section = "corps", sectionTitle = "Corps du texte";
+    for (const b of blocks) {
+      const heading = isHeading(b) &&
+        !(section === "biblio" && !(HEAD_PAT.test(b) || CHAP_PAT.test(b)));
+      if (heading) {
+        const low = b.toLowerCase();
+        if (/введ|introduction/.test(low)) { section = "intro"; sectionTitle = b; }
+        else if (/заключ|conclusion/.test(low) && !/chapitre|глава/.test(low)) { section = "conclusion"; sectionTitle = b; }
+        else if (/список|библиограф|r[ée]f[ée]rences|liste des/.test(low)) { section = "biblio"; sectionTitle = b; }
+        else if (CHAP_PAT.test(b)) { section = "chapitre"; sectionTitle = b; }
+        else { sectionTitle = b; }
+        items.push({ kind: "head", text: b, section, sectionTitle });
+      } else {
+        items.push({ kind: "para", text: b, section, sectionTitle });
+      }
+    }
+
+    const paras = items.filter(i => i.kind === "para" && i.section !== "biblio");
+    const biblioLines = items.filter(i => i.kind === "para" && i.section === "biblio").map(i => i.text);
+
+    const rows = [], issues = [];
+    let okConc = 0, notesTotal = 0, longTotal = 0, fpTotal = 0, bannedTotal = 0, supTotal = 0, n = 0;
+
+    for (const it of paras) {
+      n++;
+      const ref = "§" + n;
+      const st = checkPara(it.text);
+      notesTotal += st.notes; longTotal += st.longSentences; fpTotal += st.firstPerson;
+      bannedTotal += st.banned.length; supTotal += st.superlatives;
+      let count = 0;
+      const add = (sev, msg, fix) => { issues.push({ sev, ref, section: it.sectionTitle.slice(0, 80), message: msg, fix,
+                 quote: it.text.replace(/\s+/g, " ").slice(0, 140) }); count++; };
+
+      if (st.conclusion) okConc++;
+
+      if (st.words > 260 && st.notes === 0 && !fnCount)
+        add("medium", "Paragraphe long sans aucun appel de note.",
+            "Ajouter au moins une note complète (auteur, titre, éditeur, année, page).");
+      if (st.conclusion && st.conclusionLen < 120)
+        add("low", "Conclusion trop courte pour tenir trois lignes.", "Développer la synthèse jusqu'à trois à cinq lignes.");
+      if (st.banned.length)
+        add("medium", "Formule proscrite détectée : " + [...new Set(st.banned)].join(", ") + ".",
+            "Supprimer l'annonce et attaquer directement par le fait ou la thèse.");
+      if (st.ukLower)
+        add("high", "Terminologie russe en minuscules (ук рф / упк рф).", "Écrire УК РФ et УПК РФ en majuscules.");
+      if (st.firstPerson >= 2)
+        add("low", "Registre personnel : " + st.firstPerson + " marqueur(s) de première personne.",
+            "Passer au registre impersonnel : « в работе рассматривается ».");
+      if (st.superlatives >= 2)
+        add("low", "Accumulation de superlatifs (" + st.superlatives + ").",
+            "Remplacer par une donnée chiffrée ou une qualification précise.");
+      if (st.longSentences)
+        add("low", st.longSentences + " phrase(s) de plus de 45 mots.", "Scinder : une phrase courte après une phrase longue.");
+
+      rows.push({ ref, section: it.sectionTitle.slice(0, 70), words: st.words,
+                  conclusion: st.conclusion, notes: st.notes, issues: count });
+    }
+
+    const bibBad = [];
+    for (const line of biblioLines) {
+      if (line.length < 6) continue;
+      if (/^(Страница|Page)\s+\d+(\s+(из|sur|de)\s+\d+)?$/i.test(line.trim())) continue;
+      const problems = [];
+      if (BIB_BAD.test(line)) problems.push("Ibid. / op. cit. proscrit");
+      if (!BIB_YEAR.test(line)) problems.push("année absente");
+      if (!BIB_PAGE.test(line) && !/https?:\/\/|URL/.test(line)) problems.push("page absente");
+      if (problems.length >= 2 || problems.indexOf("Ibid. / op. cit. proscrit") >= 0)
+        bibBad.push({ line, problems });
+    }
+
+    const hasIntro = items.some(i => i.kind === "head" && i.section === "intro");
+    const hasConcl = items.some(i => i.kind === "head" && i.section === "conclusion");
+    const hasBiblio = items.some(i => i.kind === "head" && i.section === "biblio");
+    const hasChap = items.some(i => i.kind === "head" && i.section === "chapitre");
+
+    const chapterOnly = !hasIntro && hasChap;
+    if (!hasIntro && !chapterOnly) issues.push({ sev: "high", ref: "Structure", section: "", message: "Aucune introduction repérée.", fix: "Ajouter une section ВВЕДЕНИЕ / Introduction." });
+    if (!hasConcl && !chapterOnly) issues.push({ sev: "high", ref: "Structure", section: "", message: "Aucune conclusion générale repérée.", fix: "Ajouter une section ЗАКЛЮЧЕНИЕ / Conclusion." });
+    if (chapterOnly)
+      issues.push({ sev: "low", ref: "Mode", section: "",
+        message: "Le fichier ne contient qu'un chapitre : l'appareil méthodologique de l'introduction et la conclusion générale ne sont pas évalués.",
+        fix: "Pour le contrôle complet, importer la ВКР entière : введение, главы, заключение, список источников." });
+    if (!hasBiblio && !chapterOnly) issues.push({ sev: "high", ref: "Structure", section: "", message: "Aucune bibliographie repérée.", fix: "Ajouter СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ." });
+    if (hasBiblio && biblioLines.length === 0) issues.push({ sev: "high", ref: "Structure", section: "", message: "Bibliographie vide.", fix: "Ajouter les références, une par ligne." });
+    for (const b of bibBad.slice(0, 12))
+      issues.push({ sev: "medium", ref: "Biblio", section: "",
+                    message: "Référence incomplète : " + b.problems.join(", ") + " — " + b.line.slice(0, 90),
+                    fix: "Auteur, titre complet, éditeur ou revue, année, page." });
+
+    /* ------------------------------------ APPAREIL METHODOLOGIQUE ---- */
+    /* Grille tiree du manuel de l'Academie : Денисова, Анисин, Анисина,
+       Методология и методы научного исследования, 2022, et ГОСТ 7.32-2017. */
+    const introText = items.filter(i => i.section === "intro").map(i => i.text).join(" ");
+    const methodo = { found: [], missing: [], methods: [] };
+
+    if (introText.length > 120) {
+      const APPARATUS = [
+        ["актуальность", /актуальн|actualit[ée]|pertinence/i, "high",
+         "L'actualité du sujet n'est pas justifiée.", "Ajouter un alinéa « Актуальность темы » : constat, lacune, enjeu."],
+        ["объект", /объект\s+(исследования|познания)|objet\s+d[eu']\s*(l'?étude|recherche)/i, "high",
+         "Aucun objet de recherche formulé.", "Écrire « Объект исследования — … » en une phrase."],
+        ["предмет", /предмет\s+(исследования|познания)|objet\s+de\s+l'?[ée]tude/i, "high",
+         "Aucun sujet (предмет) de recherche formulé.", "Écrire « Предмет исследования — … » distinct de l'objet."],
+        ["цель", /цель\s+(исследования|работы)|but\s+de\s+(la\s+)?(recherche|travail)/i, "high",
+         "Aucun but (цель) explicite.", "Formuler un but unique, vérifiable, en une phrase."],
+        ["задачи", /задач[аи]\s+(исследования|работы)|t[âa]ches\s+(de\s+la\s+recherche|à\s+accomplir)/i, "high",
+         "Aucune liste de tâches (задачи).", "Énumérer 4 à 6 tâches qui découpent le but, dans l'ordre du plan."],
+        ["методы", /метод[ыа]?\s+(исследования|познания)|m[ée]thodes?\s+(de\s+recherche|d'analyse|scientifiques)/i, "high",
+         "Les méthodes de recherche ne sont pas annoncées.", "Ajouter « Методы исследования » : théoriques puis empiriques."],
+        ["новизна", /научн[а-я]*\s+новизн|nouveaut[ée]\s+scientifique/i, "medium",
+         "La nouveauté scientifique n'est pas énoncée.", "Ajouter « Научная новизна » : ce que le travail apporte de neuf."],
+        ["теоретическая значимость", /теоретическ[а-я]*\s+значим|port[ée]e\s+th[ée]orique/i, "medium",
+         "La portée théorique n'est pas indiquée.", "Ajouter « Теоретическая значимость » en deux ou trois lignes."],
+        ["практическая значимость", /практическ[а-я]*\s+значимость|port[ée]e\s+pratique/i, "medium",
+         "La portée pratique n'est pas indiquée.", "Ajouter « Практическая значимость » : usage par le service, la chaire."],
+        ["структура работы", /структура\s+работ|structure\s+(du|de\s+la)\s+(travail|m[ée]moire)/i, "low",
+         "La structure du travail n'est pas décrite.", "Une phrase : introduction, deux chapitres, conclusion, bibliographie."]
+      ];
+
+      for (const [label, re, sev, msg, fix] of APPARATUS) {
+        if (re.test(introText)) methodo.found.push(label);
+        else {
+          methodo.missing.push(label);
+          issues.push({ sev, ref: "Méthodologie", section: "Introduction", message: msg, fix });
+        }
+      }
+
+      /* methodes nommees : celles que le manuel de l'Academie distingue */
+      const NAMED = [
+        ["analyse logique", /логическ[а-я]*\s+анализ|analyse\s+logique/i],
+        ["analyse historique", /историческ[а-я]*\s+(анализ|метод)|analyse\s+historique/i],
+        ["modélisation", /моделирован|mod[ée]lisation/i],
+        ["idéalisation", /идеализац|id[ée]alisation/i],
+        ["hypothético-déductif", /гипотетико-дедуктив|hypoth[ée]tico-d[ée]ductif/i],
+        ["herméneutique", /герменевтич|herm[ée]neutique/i],
+        ["observation", /наблюдени|observation/i],
+        ["expérimentation", /эксперимент|exp[ée]rimentation/i],
+        ["mesure", /измерени|mesure/i],
+        ["enquête", /опрос|анкетир|интервью|enqu[êe]te|questionnaire/i],
+        ["analyse de documents", /анализ\s+документ|analyse\s+de\s+documents?/i],
+        ["analyse comparative", /сравнительн|comparative?/i],
+        ["analyse statistique", /статистическ|statistique/i]
+      ];
+      for (const [label, re] of NAMED) if (re.test(introText)) methodo.methods.push(label);
+
+      if (methodo.found.indexOf("методы") >= 0 && methodo.methods.length === 0)
+        issues.push({ sev: "medium", ref: "Méthodologie", section: "Introduction",
+          message: "Méthodes annoncées sans être nommées.",
+          fix: "Nommer chaque méthode : analyse logique, analyse historique, modélisation, analyse de documents, observation." });
+      if (methodo.methods.length === 0 && methodo.found.indexOf("методы") < 0)
+        ; /* deja signale par l'appareil */
+      else if (methodo.methods.length < 2)
+        issues.push({ sev: "low", ref: "Méthodologie", section: "Introduction",
+          message: "Une seule méthode repérée : un jury en attend au moins une théorique et une empirique.",
+          fix: "Associer, par exemple, analyse logique et analyse de documents." });
+    }
+
+    /* --------------------------- CONCLUSIONS DE CHAPITRE ------------- */
+    /* Regle retenue : conclusion obligatoire a la fin de chaque chapitre
+       et conclusion generale ; pas de conclusion imposee par paragraphe. */
+    const chapBlocks = [];
+    (function () {
+      const reChap = /(?:^|\n)[ \t]*((?:ГЛАВА|Глава|CHAPTER|Chapter|CHAPITRE|Chapitre)\s+[0-9IVXLCivxlc]+[^\n]*)/g;
+      const marks = [];
+      let m;
+      while ((m = reChap.exec(text)) !== null) marks.push({ at: m.index, title: m[1].trim() });
+      for (let k = 0; k < marks.length; k++) {
+        const from = marks[k].at;
+        let to = k + 1 < marks.length ? marks[k + 1].at : text.length;
+        const mEnd = /(?:\n)[ \t]*(ЗАКЛЮЧЕНИЕ|СПИСОК|ВВЕДЕНИЕ|CONCLUSION|BIBLIOGRAPHIE|RÉFÉRENCES)/i.exec(text.slice(from));
+        if (mEnd) to = Math.min(to, from + mEnd.index);
+        const seg = text.slice(from, to);
+        const ps = seg.split(/\n{2,}/).map(x => x.trim())
+          .filter(x => x.length > 40 && !/^(ГЛАВА|Глава|CHAPTER|Chapter|CHAPITRE|Chapitre)/.test(x));
+        chapBlocks.push({ title: marks[k].title, paras: ps });
+      }
+    })();
+
+    let okChap = 0;
+    for (const ch of chapBlocks) {
+      if (!ch.paras.length) continue;
+      const lastTxt = ch.paras[ch.paras.length - 1];
+      const stl = checkPara(lastTxt);
+      if (stl.conclusion) { okChap++; continue; }
+      issues.push({ sev: "high", ref: "Chapitre", section: ch.title.slice(0, 80),
+        message: "Le chapitre ne se termine pas par une conclusion.",
+        fix: "Clore le chapitre par une synthèse d'une demi-page à une page : ce qui est établi, ce qui reste ouvert.",
+        quote: lastTxt.replace(/\s+/g, " ").slice(0, 140) });
+    }
+
+    /* --------------- ГОСТ 7.32-2017 : ЭЛЕМЕНТЫ И ПОРЯДОК ------------- */
+    /* п. 6.2 : титульный лист, содержание, введение, основная часть,
+       заключение, список использованных источников, приложения. */
+    const headItems = items.filter(i => i.kind === "head");
+    const hasTOC = headItems.some(i => /содержани|sommaire|table des mati/i.test(i.text));
+    const hasApp = headItems.some(i => /приложени|annexe/i.test(i.text));
+
+    if (!hasTOC && !chapterOnly)
+      issues.push({ sev: "high", ref: "ГОСТ 7.32", section: "",
+        message: "Élément obligatoire absent : СОДЕРЖАНИЕ (table des matières).",
+        fix: "Insérer СОДЕРЖАНИЕ après la page de titre, avec les numéros de page des разделы и подразделы." });
+
+    (function () {
+      const pos = function (k) {
+        for (let i = 0; i < items.length; i++) if (items[i].kind === "head" && k(items[i])) return i;
+        return -1;
+      };
+      const pIntro = pos(function (i) { return i.section === "intro"; });
+      const pChap = pos(function (i) { return i.section === "chapitre"; });
+      const pConcl = pos(function (i) { return i.section === "conclusion"; });
+      const pBib = pos(function (i) { return i.section === "biblio"; });
+      const pApp = pos(function (i) { return /приложени|annexe/i.test(i.text); });
+      const seq = [[pIntro, "введение"], [pChap, "основная часть"], [pConcl, "заключение"], [pBib, "список источников"]]
+        .filter(function (x) { return x[0] >= 0; });
+      for (let i = 1; i < seq.length; i++) {
+        if (seq[i][0] < seq[i - 1][0]) {
+          issues.push({ sev: "high", ref: "ГОСТ 7.32", section: "",
+            message: "Ordre des sections non conforme : " + seq[i][1] + " précède " + seq[i - 1][1] + ".",
+            fix: "Rétablir l'ordre du ГОСТ 7.32-2017 : введение, основная часть, заключение, список источников, приложения." });
+          break;
+        }
+      }
+      if (pApp >= 0 && pBib >= 0 && pApp < pBib)
+        issues.push({ sev: "medium", ref: "ГОСТ 7.32", section: "",
+          message: "Les приложения précèdent le спискок источников.",
+          fix: "Placer les приложения après le список использованных источников." });
+    })();
+
+    const glavaHeads = headItems.filter(function (i) { return /^(ГЛАВА|Глава|CHAPITRE|Chapitre)\b/.test(i.text.trim()); });
+    const subHeads = headItems.filter(function (i) { return /^\d+\.\d+/.test(i.text.trim()); });
+    if (glavaHeads.length && !subHeads.length)
+      issues.push({ sev: "medium", ref: "ГОСТ 7.32", section: "",
+        message: "Aucune sous-section numérotée (1.1, 1.2) repérée.",
+        fix: "Numéroter les параграфы en 1.1, 1.2… et les reprendre dans le СОДЕРЖАНИЕ." });
+    if (glavaHeads.length)
+      issues.push({ sev: "low", ref: "ГОСТ 7.32", section: "",
+        message: "Les разделы portent le mot «Глава».",
+        fix: "Le ГОСТ 7.32-2017 (п. 6.4) numérote les разделы en chiffres arabes, sans le mot «Глава» ; si la методичка de la chaire impose «ГЛАВА 1», garder la forme de la chaire." });
+
+    const refsInText = (text.match(/\[\s*\d{1,3}(\s*[,;]\s*(с\.\s*)?\d{1,4})?\s*\]/g) || []).length;
+    if (refsInText === 0 && biblioLines.length > 0)
+      issues.push({ sev: "high", ref: "ГОСТ 7.32", section: "",
+        message: "Aucune référence entre crochets dans le texte, alors que le список источников existe.",
+        fix: "Renvoyer à chaque source par [12] ou [12, с. 45], dans l'ordre du списка использованных источников." });
+
+    const tblNoNum = (text.match(/таблица\s*(?![0-9])/gi) || []).length;
+    if (tblNoNum > 0)
+      issues.push({ sev: "low", ref: "ГОСТ 7.32", section: "",
+        message: "Tableau cité sans numéro.",
+        fix: "ГОСТ 7.32-2017 : «Таблица 1 — Название» au-dessus du tableau, renvoi «(таблица 1)» dans le texte." });
+
+    const totalParas = paras.length;
+    const sStruct = chapterOnly ? 20 : (20 - (hasIntro ? 0 : 4) - (hasConcl ? 0 : 5) - (hasBiblio ? 0 : 4) - (hasChap ? 0 : 3) - (hasTOC ? 0 : 4));
+    const sPara = chapBlocks.length ? 25 * okChap / chapBlocks.length : (totalParas ? 25 * okConc / totalParas : 0);
+    const notesSeen = fnCount || notesTotal;
+    const targetNotes = Math.max(1, Math.round(totalParas * 0.4));
+    const sNotes = notesSeen ? 20 * Math.min(1, notesSeen / targetNotes) : (totalParas <= 2 ? 12 : 5);
+    const sBib = chapterOnly ? 15 : (hasBiblio ? Math.max(0, 15 - 3 * bibBad.length) : 0);
+    const sStyle = Math.max(0, 20 - (longTotal * 0.6 + fpTotal * 0.5 + bannedTotal * 2.5 + supTotal * 0.6));
+    const score = Math.max(0, Math.min(100, Math.round(sStruct + sPara + sNotes + sBib + sStyle)));
+    const grade = score >= 85 ? "Prêt pour relecture" : score >= 70 ? "Solide, corrections ciblées"
+                : score >= 55 ? "À retravailler" : "Non conforme";
+
+    const concPct = chapBlocks.length ? Math.round(100 * okChap / chapBlocks.length)
+                  : (totalParas ? Math.round(100 * okConc / totalParas) : 0);
+    const strengths = [], weaknesses = [];
+    if (chapBlocks.length && okChap === chapBlocks.length) strengths.push("Chaque chapitre se ferme sur une conclusion.");
+    else if (chapBlocks.length && okChap > 0) strengths.push(okChap + " chapitre(s) sur " + chapBlocks.length + " se ferment sur une conclusion.");
+    if (notesSeen >= targetNotes) strengths.push("Appareil de notes suffisant (" + notesSeen + (fnCount ? " notes Word" : " appels") + ").");
+    if (hasBiblio && !bibBad.length) strengths.push("Bibliographie complète sur les entrées contrôlées.");
+    if (!strengths.length) strengths.push("Le texte est découpé en sections identifiables et reste lisible.");
+
+    if (chapBlocks.length && okChap < chapBlocks.length) weaknesses.push((chapBlocks.length - okChap) + " chapitre(s) sans conclusion finale.");
+    if (chapBlocks.length && !hasConcl && !chapterOnly) weaknesses.push("Conclusion générale absente.");
+    if (notesSeen < targetNotes) weaknesses.push("Densité de notes faible : " + notesSeen + " pour " + totalParas + " paragraphes.");
+    if (bibBad.length) weaknesses.push(bibBad.length + " référence(s) incomplète(s).");
+    if (bannedTotal) weaknesses.push(bannedTotal + " formule(s) d'annonce ou creuse(s).");
+    if (!weaknesses.length) weaknesses.push("Aucun défaut bloquant détecté par les règles automatiques.");
+
+    let fix;
+    if (chapBlocks.length && okChap < chapBlocks.length) fix = "Clore chaque chapitre par une conclusion : c'est la règle la plus visible en soutenance.";
+    else if (!hasConcl && !chapterOnly) fix = "Rédiger la conclusion générale qui reprend tous les chapitres.";
+    else if (notesSeen < targetNotes) fix = "Compléter les notes de bas de page avant toute autre retouche.";
+    else if (bibBad.length) fix = "Reprendre la première référence incomplète de la bibliographie.";
+    else if (bannedTotal) fix = "Supprimer les formules d'annonce restantes.";
+    else fix = "Relire à voix haute : aucune correction automatique ne s'impose.";
+
+    const order = { high: 0, medium: 1, low: 2 };
+    issues.sort((a, b) => order[a.sev] - order[b.sev]);
+
+    return {
+      ok: true, filename: filename || "", lang,
+      score, grade,
+      stats: {
+        paragraphs: totalParas,
+        words: (text.match(WORDS) || []).length,
+        sentences: sentences(text).length,
+        notes: notesSeen, notesWord: fnCount, mode: chapterOnly ? "chapitre" : "vkr",
+        biblio: biblioLines.length,
+        conclusionPct: concPct,
+        sections: items.filter(i => i.kind === "head").length
+      },
+      scores: { structure: +sStruct.toFixed(1), paragraphes: +sPara.toFixed(1),
+                notes: +sNotes.toFixed(1), bibliographie: +sBib.toFixed(1), style: +sStyle.toFixed(1) },
+      rows, issues: issues.slice(0, 120), issuesTotal: issues.length,
+      summary: { strengths, weaknesses, fix }
+    };
+  }
+
+  /* ------------------------------------------------------- zip / docx -- */
+  const CRC_TABLE = (function () {
+    const t = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes) {
+    let c = 0xFFFFFFFF;
+    for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  const enc = new TextEncoder();
+
+  function zipStore(files) {
+    const chunks = [], central = [];
+    let offset = 0;
+    const now = new Date();
+    const time = ((now.getHours() << 11) | (now.getMinutes() << 5) | (now.getSeconds() / 2)) & 0xFFFF;
+    const date = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+
+    for (const f of files) {
+      const nameBytes = enc.encode(f.name);
+      const data = typeof f.data === "string" ? enc.encode(f.data) : f.data;
+      const crc = crc32(data);
+
+      const local = new Uint8Array(30 + nameBytes.length);
+      const lv = new DataView(local.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true); lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true); lv.setUint16(10, time, true); lv.setUint16(12, date, true);
+      lv.setUint32(14, crc, true); lv.setUint32(18, data.length, true); lv.setUint32(22, data.length, true);
+      lv.setUint16(26, nameBytes.length, true); lv.setUint16(28, 0, true);
+      local.set(nameBytes, 30);
+
+      chunks.push(local, data);
+
+      const cd = new Uint8Array(46 + nameBytes.length);
+      const cv = new DataView(cd.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true); cv.setUint16(6, 20, true); cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true); cv.setUint16(12, time, true); cv.setUint16(14, date, true);
+      cv.setUint32(16, crc, true); cv.setUint32(20, data.length, true); cv.setUint32(24, data.length, true);
+      cv.setUint16(28, nameBytes.length, true);
+      cv.setUint32(42, offset, true);
+      cd.set(nameBytes, 46);
+      central.push(cd);
+
+      offset += local.length + data.length;
+    }
+
+    let cdSize = 0;
+    for (const c of central) cdSize += c.length;
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, central.length, true); ev.setUint16(10, central.length, true);
+    ev.setUint32(12, cdSize, true); ev.setUint32(16, offset, true);
+
+    let total = offset + cdSize + 22;
+    const out = new Uint8Array(total);
+    let pos = 0;
+    for (const c of chunks) { out.set(c, pos); pos += c.length; }
+    for (const c of central) { out.set(c, pos); pos += c.length; }
+    out.set(end, pos);
+    return out;
+  }
+
+  async function unzip(arrayBuffer) {
+    const buf = new Uint8Array(arrayBuffer);
+    const dv = new DataView(buf.buffer);
+    let eocd = -1;
+    for (let i = buf.length - 22; i >= Math.max(0, buf.length - 66000); i--) {
+      if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    }
+    if (eocd < 0) throw new Error("Archive ZIP illisible.");
+    const count = dv.getUint16(eocd + 10, true);
+    let ptr = dv.getUint32(eocd + 16, true);
+    const files = {};
+    for (let i = 0; i < count; i++) {
+      if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+      const method = dv.getUint16(ptr + 10, true);
+      const csize = dv.getUint32(ptr + 20, true);
+      const nlen = dv.getUint16(ptr + 28, true);
+      const elen = dv.getUint16(ptr + 30, true);
+      const clen = dv.getUint16(ptr + 32, true);
+      const lho = dv.getUint32(ptr + 42, true);
+      const name = new TextDecoder("utf-8").decode(buf.subarray(ptr + 46, ptr + 46 + nlen));
+      const lnlen = dv.getUint16(lho + 26, true);
+      const lelen = dv.getUint16(lho + 28, true);
+      const start = lho + 30 + lnlen + lelen;
+      const raw = buf.subarray(start, start + csize);
+      if (method === 0) files[name] = raw;
+      else if (method === 8 && typeof DecompressionStream !== "undefined") {
+        const ds = new DecompressionStream("deflate-raw");
+        const stream = new Blob([raw]).stream().pipeThrough(ds);
+        files[name] = new Uint8Array(await new Response(stream).arrayBuffer());
+      }
+      ptr += 46 + nlen + elen + clen;
+    }
+    return files;
+  }
+
+  async function docxToText(arrayBuffer) {
+    const files = await unzip(arrayBuffer);
+    const entry = files["word/document.xml"];
+    if (!entry) throw new Error("Ce fichier ne contient pas de texte Word lisible.");
+    let xml = new TextDecoder("utf-8").decode(entry);
+    xml = xml.replace(/<w:tab[^>]*\/>/g, "\t");
+    xml = xml.replace(/<w:br[^>]*\/>/g, "\n");
+    xml = xml.replace(/<\/w:p>/g, "\n");
+    xml = xml.replace(/<w:tc[^>]*>/g, "\t");
+    xml = xml.replace(/<[^>]+>/g, "");
+    const body = xml.replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+              .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+              .replace(/&amp;/g, "&").replace(/[ \t]+\n/g, "\n").trim();
+
+    /* Notes de bas de page : word/footnotes.xml, sinon notes de fin. */
+    let notes = "";
+    const fnEntry = files["word/footnotes.xml"] || files["word/endnotes.xml"];
+    if (fnEntry) {
+      let nx = new TextDecoder("utf-8").decode(fnEntry);
+      const blocks = nx.match(/<w:(?:foot|end)note\b[^>]*>[\s\S]*?<\/w:(?:foot|end)note>/g) || [];
+      const lines = [];
+      for (const blk of blocks) {
+        if (/w:type="(separator|continuationSeparator|continuationNotice)"/.test(blk)) continue;
+        const idm = /w:id="(-?\d+)"/.exec(blk);
+        if (idm && parseInt(idm[1], 10) <= 0) continue;
+        let t = blk.replace(/<w:tab[^>]*\/>/g, " ").replace(/<[^>]+>/g, " ")
+                 .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
+                 .replace(/\s+/g, " ").trim();
+        if (t.length > 3) lines.push(t);
+      }
+      if (lines.length) notes = "\n\n§NOTES§\n" + lines.join("\n");
+    }
+    return body + notes;
+  }
+
+  /* --------------------------------------------------------- rapport -- */
+  function x(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function run(text, o) {
+    o = o || {};
+    const rpr = [];
+    if (o.b) rpr.push("<w:b/>");
+    if (o.i) rpr.push("<w:i/>");
+    if (o.color) rpr.push('<w:color w:val="' + o.color + '"/>');
+    if (o.size) rpr.push('<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>');
+    const rp = rpr.length ? "<w:rPr>" + rpr.join("") + "</w:rPr>" : "";
+    const pieces = String(text).split("\n");
+    const body = pieces.map((p, i) =>
+      (i ? "<w:br/>" : "") + '<w:t xml:space="preserve">' + x(p) + "</w:t>").join("");
+    return "<w:r>" + rp + body + "</w:r>";
+  }
+
+  function para(text, o) {
+    o = o || {};
+    const ppr = [];
+    if (o.align) ppr.push('<w:jc w:val="' + o.align + '"/>');
+    if (o.before || o.after) ppr.push('<w:spacing w:before="' + (o.before || 0) + '" w:after="' + (o.after || 0) + '"/>');
+    if (o.indent) ppr.push('<w:ind w:firstLine="709"/>');
+    const p = ppr.length ? "<w:pPr>" + ppr.join("") + "</w:pPr>" : "";
+    return "<w:p>" + p + run(text, o) + "</w:p>";
+  }
+
+  function cell(text, w, o) {
+    o = o || {};
+    const shade = o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : "";
+    return "<w:tc><w:tcPr><w:tcW w:w=\"" + w + "\" w:type=\"dxa\"/>" + shade +
+      '<w:vAlign w:val="center"/></w:tcPr><w:p><w:pPr><w:spacing w:before="40" w:after="40"/></w:pPr>' +
+      run(text, { size: o.size || 18, b: o.b, color: o.color }) + "</w:p></w:tc>";
+  }
+
+  function table(rows, widths, headerFill) {
+    const grid = widths.map(w => '<w:gridCol w:w="' + w + '"/>').join("");
+    const borders = '<w:tblBorders>' +
+      ["top", "left", "bottom", "right", "insideH", "insideV"]
+        .map(s => "<w:" + s + ' w:val="single" w:sz="4" w:space="0" w:color="B8C4D0"/>').join("") +
+      "</w:tblBorders>";
+    let xml = '<w:tbl><w:tblPr><w:tblW w:w="9355" w:type="dxa"/>' + borders +
+      '<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>' + grid + "</w:tblGrid>";
+    rows.forEach((r, idx) => {
+      xml += "<w:tr>";
+      r.forEach((c, i) => {
+        xml += cell(c, widths[i], idx === 0
+          ? { b: true, color: "FFFFFF", fill: headerFill || "1F3A5F", size: 18 }
+          : { size: 18 });
+      });
+      xml += "</w:tr>";
+    });
+    return xml + "</w:tbl>";
+  }
+
+  const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"';
+
+  function buildReportDocx(res, meta) {
+    meta = meta || {};
+    const d = new Date();
+    const dateStr = d.toLocaleDateString("fr-FR", { day: "2-digit", month: "long", year: "numeric" });
+    const sevLbl = { high: "BLOQUANT", medium: "À CORRIGER", low: "STYLE" };
+
+    let body = "";
+    body += para("RAPPORT DE CONTRÔLE DE CONFORMITÉ", { b: true, size: 24, align: "center", after: 60 });
+    body += para("Нормы ГОСТ 7.32-2017 / требования к ВКР", { size: 20, align: "center", color: "5A6B7B", after: 240 });
+    body += para("Document : " + (meta.filename || res.filename || "texte collé"), { size: 20 });
+    body += para("Date du contrôle : " + dateStr, { size: 20, after: 240 });
+
+    body += para("Note globale : " + res.score + " / 100 — " + res.grade, { b: true, size: 24, after: 120 });
+    body += table([
+      ["Structure", "Paragraphes", "Notes", "Bibliographie", "Style"],
+      [res.scores.structure + " / 20", res.scores.paragraphes + " / 25", res.scores.notes + " / 20",
+       res.scores.bibliographie + " / 15", res.scores.style + " / 20"]
+    ], [1871, 1871, 1871, 1871, 1871], "1F3A5F");
+    body += para("", { size: 12 });
+
+    body += para("1. Synthèse", { b: true, size: 22, before: 240, after: 100 });
+    body += para("Acquis : " + res.summary.strengths.join(" "), { size: 20 });
+    body += para("Points faibles : " + res.summary.weaknesses.join(" "), { size: 20 });
+    body += para("Correction prioritaire : " + res.summary.fix, { size: 20, after: 200 });
+
+    body += para("2. Tableau de contrôle par paragraphe", { b: true, size: 22, before: 200, after: 100 });
+    const rows = [["Réf.", "Section", "Mots", "Conclusion", "Notes", "Points"]];
+    for (const r of res.rows) {
+      rows.push([r.ref, r.section, String(r.words), r.conclusion ? "oui" : "NON",
+                 String(r.notes), String(r.issues)]);
+    }
+    body += table(rows, [900, 3400, 900, 1300, 900, 1955], "1F3A5F");
+
+    body += para("3. Points à corriger (" + res.issuesTotal + ")", { b: true, size: 22, before: 240, after: 100 });
+    if (!res.issues.length) {
+      body += para("Aucun point bloquant détecté.", { size: 20 });
+    } else {
+      let i = 0;
+      for (const it of res.issues) {
+        i++;
+        const head = i + ". [" + sevLbl[it.sev] + "] " + it.ref +
+          (it.section ? " — " + it.section : "") + " : " + it.message;
+        body += para(head, { size: 18, b: true, before: 60 });
+        body += para("Correction : " + it.fix, { size: 18, color: "44525F" });
+      }
+    }
+
+    body += para("", { size: 12 });
+    body += para("Contrôle automatique des règles déclaratives. Ce rapport ne remplace ni la " +
+      "relecture du directeur de mémoire, ni la vérification des références juridiques.",
+      { size: 16, i: true, color: "6B7A88", before: 240 });
+
+    const sect = '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="1701" ' +
+      'w:header="708" w:footer="708" w:gutter="0"/></w:sectPr>';
+
+    const documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      "<w:document " + W + "><w:body>" + body + sect + "</w:body></w:document>";
+
+    const stylesXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      "<w:styles " + W + "><w:docDefaults><w:rPrDefault><w:rPr>" +
+      '<w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/>' +
+      '<w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr></w:rPrDefault>' +
+      '<w:pPrDefault><w:pPr><w:spacing w:line="360" w:lineRule="auto" w:after="0"/>' +
+      "<w:jc w:val=\"both\"/></w:pPr></w:pPrDefault></w:docDefaults>" +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>' +
+      '<w:qFormat/></w:style></w:styles>';
+
+    const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      "</Types>";
+
+    const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+
+    const docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      "</Relationships>";
+
+    return zipStore([
+      { name: "[Content_Types].xml", data: contentTypes },
+      { name: "_rels/.rels", data: rels },
+      { name: "word/document.xml", data: documentXml },
+      { name: "word/styles.xml", data: stylesXml },
+      { name: "word/_rels/document.xml.rels", data: docRels }
+    ]);
+  }
+
+  function buildReportHtml(res, meta) {
+    meta = meta || {};
+    const color = res.score >= 85 ? "#1F7A4D" : res.score >= 70 ? "#B8860B" : res.score >= 55 ? "#C05621" : "#B02A2A";
+    let h = '<!doctype html><html lang="fr"><meta charset="utf-8"><title>Rapport de contrôle</title>' +
+      '<style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;color:#1b2733;line-height:1.55}' +
+      'h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:26px 0 8px;border-bottom:1px solid #dde3e9;padding-bottom:4px}' +
+      '.score{font-size:40px;font-weight:700;color:' + color + '}.sub{color:#5a6b7b;font-size:13px}' +
+      'table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}' +
+      'th{background:#1f3a5f;color:#fff;text-align:left;padding:6px}td{padding:5px 6px;border-bottom:1px solid #e4e9ee}' +
+      '.b{color:#b02a2a;font-weight:700}.m{color:#c05621;font-weight:700}.l{color:#6b7a88;font-weight:700}' +
+      '@media print{body{margin:0}}</style><body>' +
+      "<h1>Rapport de contrôle de conformité</h1>" +
+      '<div class="sub">' + x(meta.filename || res.filename || "texte collé") + " — " +
+      new Date().toLocaleDateString("fr-FR") + "</div>" +
+      '<div class="score">' + res.score + " / 100</div><div>" + x(res.grade) + "</div>" +
+      "<h2>Synthèse</h2><p><b>Acquis.</b> " + x(res.summary.strengths.join(" ")) + "</p>" +
+      "<p><b>Faiblesses.</b> " + x(res.summary.weaknesses.join(" ")) + "</p>" +
+      "<p><b>Correction prioritaire.</b> " + x(res.summary.fix) + "</p>" +
+      "<h2>Tableau de contrôle</h2><table><tr><th>Réf.</th><th>Section</th><th>Mots</th><th>Conclusion</th><th>Notes</th><th>Points</th></tr>";
+    for (const r of res.rows) {
+      h += "<tr><td>" + x(r.ref) + "</td><td>" + x(r.section) + "</td><td>" + r.words + "</td><td>" +
+        (r.conclusion ? "oui" : "<b>non</b>") + "</td><td>" + r.notes + "</td><td>" + r.issues + "</td></tr>";
+    }
+    h += "</table><h2>Points à corriger</h2>";
+    if (!res.issues.length) h += "<p>Aucun point bloquant.</p>";
+    for (const it of res.issues) {
+      const cls = it.sev === "high" ? "b" : it.sev === "medium" ? "m" : "l";
+      h += '<p><span class="' + cls + '">[' + it.sev.toUpperCase() + "]</span> <b>" + x(it.ref) + "</b>" +
+        (it.section ? " — " + x(it.section) : "") + " : " + x(it.message) + "<br><span class=\"sub\">" +
+        x(it.fix) + "</span></p>";
+    }
+    h += '<p class="sub" style="margin-top:30px">Contrôle automatique : ne remplace pas la relecture du directeur de mémoire.</p></body></html>';
+    return h;
+  }
+
+  root.VKR = {
+    analyze, makeKey, validKey, keyInfo, PLANS, buildReportDocx, buildReportHtml,
+    docxToText, zipStore, crc32, FREE_TRIES, VERSION: "1.0"
+  };
+})(typeof window !== "undefined" ? window : globalThis);
+
+</script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { last: null, meta: {} };
+  var KEY_STORE = "vkr_key", USE_STORE = "vkr_uses", DEMO_KEY = "DEMO2026";
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("on");
+    clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("on"); }, 3200);
+  }
+  function getKey(){ try { return localStorage.getItem(KEY_STORE) || ""; } catch(e){ return ""; } }
+  function setKey(k){ try { localStorage.setItem(KEY_STORE, k); } catch(e){} }
+  function getUses(){ try { return parseInt(localStorage.getItem(USE_STORE) || "0", 10) || 0; } catch(e){ return 0; } }
+  function setUses(n){ try { localStorage.setItem(USE_STORE, String(n)); } catch(e){} }
+  function licensed(){ var k = getKey(); return k === DEMO_KEY || (window.VKR && VKR.validKey(k)); }
+
+  function refreshQuota(){
+    var left = Math.max(0, VKR.FREE_TRIES - getUses());
+    $("quotaLeft").textContent = licensed() ? "∞" : left;
+    $("quotaPill").innerHTML = licensed()
+      ? 'Licence active : <b>illimité</b>'
+      : 'Essai : <b id="quotaLeft">' + left + '</b> contrôles';
+    $("keyState").textContent = licensed() ? "clé active" : "";
+  }
+
+  function countText(){
+    var t = $("txt").value;
+    var w = (t.match(/[A-Za-zÀ-ÿА-Яа-яЁё0-9'’-]+/g) || []).length;
+    var p = t.split(/\n\s*\n/).filter(function(s){ return s.trim().length; }).length;
+    $("countWords").textContent = w + " mot" + (w > 1 ? "s" : "");
+    $("countChars").textContent = t.length + " caractère" + (t.length > 1 ? "s" : "");
+    $("countParas").textContent = p + " paragraphe" + (p > 1 ? "s" : "");
+  }
+  $("txt").addEventListener("input", countText);
+
+  function render(res){
+    state.last = res;
+    $("emptyState").classList.add("hidden");
+    $("result").classList.remove("hidden");
+    $("stamp").textContent = new Date().toLocaleString("fr-FR", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"});
+
+    var col = res.score >= 85 ? "#1F7A4D" : res.score >= 70 ? "#B8860B" : res.score >= 55 ? "#C05621" : "#B02A2A";
+    var ring = $("ring");
+    ring.style.setProperty("--v", res.score);
+    ring.style.setProperty("--col", col);
+    $("scoreN").textContent = res.score;
+    $("scoreN").style.color = col;
+    $("grade").textContent = res.grade;
+    $("gradeSub").textContent = res.stats.paragraphs + " paragraphe(s) · " + res.stats.words.toLocaleString("fr-FR") +
+      " mots · " + res.stats.notes + " note(s)";
+
+    var labels = [["structure","Structure",20],["paragraphes","Paragraphes",25],["notes","Notes",20],
+                  ["bibliographie","Bibliographie",15],["style","Style",20]];
+    $("bars").innerHTML = labels.map(function(l){
+      var v = res.scores[l[0]], pct = Math.max(0, Math.min(100, v / l[2] * 100));
+      return '<div class="barRow"><span>' + l[1] + '</span><span class="track"><span class="fill" style="width:' + pct + '%;background:' +
+        (pct >= 75 ? "#1F7A4D" : pct >= 50 ? "#B8860B" : "#B02A2A") + '"></span></span><span class="val">' +
+        v.toFixed(1) + '/' + l[2] + '</span></div>';
+    }).join("");
+
+    var s = res.stats;
+    $("stats").innerHTML = [
+      [s.paragraphs, "paragraphes"], [s.conclusionPct + " %", "conclus"],
+      [s.notes, "notes"], [s.biblio, "références"]
+    ].map(function(x){ return '<div class="stat"><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("");
+
+    $("rows").innerHTML = res.rows.map(function(r){
+      return "<tr><td><b>" + r.ref + "</b></td><td>" + esc(r.section) + "</td><td>" + r.words +
+        '</td><td class="' + (r.conclusion ? "yes" : "no") + '">' + (r.conclusion ? "oui" : "non") +
+        "</td><td>" + r.notes + "</td><td>" + (r.issues || "—") + "</td></tr>";
+    }).join("");
+
+    $("summary").innerHTML =
+      "<div><b>Acquis.</b> " + esc(res.summary.strengths.join(" ")) + "</div>" +
+      "<div><b>Faiblesses.</b> " + esc(res.summary.weaknesses.join(" ")) + "</div>" +
+      "<div><b>Correction prioritaire.</b> " + esc(res.summary.fix) + "</div>";
+
+    $("issues").innerHTML = res.issues.length ? res.issues.map(function(i){
+      var lbl = i.sev === "high" ? "bloquant" : i.sev === "medium" ? "à corriger" : "style";
+      return '<div class="issue ' + i.sev + '"><p class="t"><span class="tag ' + i.sev + '">' + lbl + "</span>" +
+        esc(i.ref) + (i.section ? " — " + esc(i.section) : "") + " : " + esc(i.message) + (i.quote ? '</p><p class="q">« ' + esc(i.quote) + '… »' : "") + '</p><p class="f">' + esc(i.fix) + "</p></div>";
+    }).join("") : '<div class="issue low"><p class="t">Aucun point bloquant</p><p class="f">Le texte passe les règles automatiques.</p></div>';
+  }
+
+  function esc(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+  function run(){
+    var txt = $("txt").value.trim();
+    if (txt.length < 40) { toast("Collez un texte d'au moins quelques phrases."); return; }
+    if (!licensed() && getUses() >= VKR.FREE_TRIES) {
+      toast("Essai épuisé. Saisissez une clé de licence pour continuer.");
+      $("key").focus(); return;
+    }
+    var res;
+    try { res = VKR.analyze(txt, state.meta.filename || ""); }
+    catch(e){ toast("Erreur d'analyse : " + e.message); return; }
+    if (res.error) { toast(res.error); return; }
+    if (!licensed()) { setUses(getUses() + 1); refreshQuota(); }
+    render(res);
+    $("result").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  $("run").addEventListener("click", run);
+  $("txt").addEventListener("keydown", function(e){ if ((e.ctrlKey || e.metaKey) && e.key === "Enter") run(); });
+  $("clear").addEventListener("click", function(){
+    $("txt").value = ""; state.meta = {}; state.last = null;
+    $("fileName").textContent = "aucun fichier";
+    $("result").classList.add("hidden"); $("emptyState").classList.remove("hidden");
+    countText();
+  });
+
+  $("pick").addEventListener("click", function(){ $("file").click(); });
+  $("file").addEventListener("change", function(e){ if (e.target.files[0]) loadFile(e.target.files[0]); });
+
+  function loadFile(f){
+    var name = f.name || "document";
+    state.meta.filename = name;
+    $("fileName").textContent = name;
+    if (/\.docx$/i.test(name)) {
+      var fr = new FileReader();
+      fr.onload = function(){
+        VKR.docxToText(fr.result).then(function(t){
+          $("txt").value = t; countText(); toast("Fichier importé : " + Math.round(t.length/1000) + " k caractères.");
+        }).catch(function(err){ toast("Lecture impossible : " + err.message); });
+      };
+      fr.readAsArrayBuffer(f);
+    } else {
+      var fr2 = new FileReader();
+      fr2.onload = function(){ $("txt").value = fr2.result; countText(); };
+      fr2.readAsText(f, "utf-8");
+    }
+  }
+
+  var drop = $("drop");
+  ["dragenter","dragover"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); });
+  });
+  ["dragleave","drop"].forEach(function(ev){
+    drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); });
+  });
+  drop.addEventListener("drop", function(e){
+    var f = e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) loadFile(f);
+  });
+
+  $("sample").addEventListener("click", function(){
+    $("txt").value = SAMPLE; state.meta = { filename: "extrait_chapitre_II.docx" };
+    $("fileName").textContent = "exemple";
+    countText(); run();
+  });
+
+  $("activate").addEventListener("click", function(){
+    var k = $("key").value.trim();
+    if (!k) { toast("Saisissez une clé."); return; }
+    var info = VKR.keyInfo ? VKR.keyInfo(k) : null;
+    if (k === DEMO_KEY || (info && info.ok && !info.expired)) {
+      setKey(k.toUpperCase()); refreshQuota();
+      if (info && info.ok) {
+        toast(info.planLabel + " activé — valable jusqu au " + info.expires.toLocaleDateString("fr-FR") + " (" + info.daysLeft + " jours).");
+      } else { toast("Licence de démonstration activée."); }
+    } else if (info && info.ok && info.expired) {
+      toast("Abonnement échu le " + info.expires.toLocaleDateString("fr-FR") + ". Renouvelez pour continuer.");
+    } else {
+      toast("Clé invalide. Vérifiez la formule et le mois d échéance.");
+    }
+  });
+
+  $("dl").addEventListener("click", function(){
+    if (!state.last) return;
+    var bytes = VKR.buildReportDocx(state.last, state.meta);
+    var blob = new Blob([bytes], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "Rapport_conformite_" + new Date().toISOString().slice(0,10) + ".docx";
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Rapport Word généré.");
+  });
+
+  $("print").addEventListener("click", function(){
+    if (!state.last) return;
+    var html = VKR.buildReportHtml(state.last, state.meta);
+    var w = window.open("", "_blank");
+    if (!w) { toast("Autorisez les fenêtres pop-up."); return; }
+    w.document.write(html); w.document.close();
+    setTimeout(function(){ try { w.print(); } catch(e){} }, 400);
+  });
+
+  var PAY = {
+    whatsapp: "224622303470",
+    orange: "+224 622 30 34 70",
+    rubDetail: "Т-Банк — СБП +7 996 369 59 65",
+    etudiant: { label: "Étudiant", eur: "12 €", gnf: "120 000 GNF", rub: "1 000 ₽", code: "E" },
+    cabinet: { label: "Cabinet", eur: "29 €", gnf: "290 000 GNF", rub: "2 400 ₽", code: "C" }
+  };
+
+  function payRef(code){
+    var k = "vkr_ref_" + code, v;
+    try { v = localStorage.getItem(k); } catch(e){ v = null; }
+    if (!v) {
+      v = "VKR-" + code + "-" + Math.random().toString(36).slice(2, 7).toUpperCase();
+      try { localStorage.setItem(k, v); } catch(e){}
+    }
+    return v;
+  }
+
+  function openPay(plan){
+    var p = PAY[plan], ref = payRef(p.code);
+    var txt = "Paiement " + p.label + " — " + p.rub + " (ou " + p.gnf + "), référence " + ref +
+              ". Je joins la capture du transfert.";
+    var wa = "https://wa.me/" + PAY.whatsapp + "?text=" + encodeURIComponent(txt);
+    var rubBox = '<div class="payBox"><div class="payLbl">Rouble — carte ou SBP</div>' +
+      '<div class="payNum" style="font-size:14px;font-weight:600;line-height:1.4">' +
+      (PAY.rubDetail.indexOf("a completer") === 0
+        ? "coordonnées russes non renseignées"
+        : PAY.rubDetail) + "</div>" +
+      '<div class="payAmt">Montant : ' + p.rub + '</div>' +
+      (PAY.rubDetail.indexOf("a completer") === 0
+        ? '<div class="hint" style="margin-top:6px">Envoyez le numéro de carte ou de téléphone russe : il sera placé ici.</div>'
+        : "") + "</div>";
+    $("payTitle").textContent = p.label + " — " + p.eur + " / mois";
+    $("payBody").innerHTML =
+      '<div class="payBox"><div class="payLbl">Orange Money Guinée</div>' +
+      '<div class="payNum">' + PAY.orange + "</div>" +
+      '<div class="payAmt">Montant : ' + p.gnf + " (équivalent " + p.eur + ")</div>" +
+      '<div style="margin-top:8px"><button class="btn small" data-copy="' + PAY.orange + '">Copier le numéro</button></div></div>' +
+      rubBox +
+      '<div class="payRef">Référence à indiquer dans le transfert : <b>' + ref + "</b></div>" +
+      '<a class="btn primary" style="width:100%" href="' + wa + '" target="_blank" rel="noopener">Envoyer la preuve sur WhatsApp</a>' +
+      '<div class="note">Dès réception, une clé MVR-XXXX-XXXX-XXXX valable 30 jours est renvoyée. Elle se saisit dans le champ « Clé de licence » de la page.</div>';
+    $("payModal").classList.add("on");
+  }
+
+  function closePay(){ $("payModal").classList.remove("on"); }
+
+  document.addEventListener("click", function(e){
+    var t = e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (t) {
+      var v = t.getAttribute("data-copy");
+      if (navigator.clipboard) { navigator.clipboard.writeText(v).then(function(){ toast("Numéro copié."); }); }
+      else { toast(v); }
+    }
+  });
+  $("payClose").addEventListener("click", closePay);
+  $("payModal").addEventListener("click", function(e){ if (e.target === $("payModal")) closePay(); });
+  $("buy1").addEventListener("click", function(){ openPay("etudiant"); });
+  $("buy2").addEventListener("click", function(){ openPay("cabinet"); });
+
+  var SAMPLE = [
+    "ГЛАВА II. ИНТЕЛЛЕКТУАЛЬНЫЕ СИСТЕМЫ И ПРЕДУПРЕЖДЕНИЕ ПРЕСТУПНОСТИ",
+    "",
+    "2.1. Понятие и назначение прогнозирования преступности",
+    "",
+    "Dans ce paragraphe, nous allons examiner la notion de prévision criminelle appliquée au contexte guinéen. La prévision repose sur l'exploitation de données policières structurées, et le décret D/2019/132 du 13 mai 2019 crée à cet effet le Centre de recueil et d'enregistrement des données policières, chargé du Système d'information policière en Guinée [1]. Ce système regroupe les infractions constatées, les antécédents judiciaires et les fichiers de personnes recherchées. L'analyse de ces données permet d'identifier des concentrations spatiales et temporelles, puis de dimensionner les patrouilles. La littérature russe insiste sur la nécessité d'une base juridique stable avant tout déploiement technique.",
+    "",
+    "2.2. Cadre juridique russe et garanties",
+    "",
+    "Le droit russe encadre la collecte par la loi fédérale sur les données personnelles et par les dispositions de l'ук рф relatives à la vie privée. Le traitement automatisé suppose une base légale explicite et une durée de conservation déterminée. Il convient de noter que la doctrine reste divisée sur la qualification de la décision algorithmique. Certains auteurs y voient un simple outil d'aide, d'autres un acte faisant grief. La présente étude soutient la première position, sans exclure un contrôle juridictionnel a posteriori. La question du droit guinéen demeure ouverte, faute de texte spécifique sur la décision automatisée.",
+    "",
+    "СПИСОК ИСПОЛЬЗОВАННЫХ ИСТОЧНИКОВ",
+    "",
+    "1. Koubasov, S. Правовые основы применения искусственного интеллекта. Moscou : Iourait, 2021.",
+    "2. Ibid.",
+    "3. Décret D/2019/132/PRG/SGG du 13 mai 2019 portant création du CREDPOL."
+  ].join("\n");
+
+  refreshQuota(); countText();
+})();
+</script>
+<style>
+#langBar{position:fixed;right:12px;bottom:12px;z-index:9999;display:flex;gap:4px;background:#0f1a33;padding:4px;border-radius:999px;box-shadow:0 6px 18px rgba(10,20,40,.35)}
+#langBar button{border:0;background:transparent;color:#c8d4ea;font:600 12px/1 system-ui,sans-serif;padding:7px 10px;border-radius:999px;cursor:pointer}
+#langBar button.on{background:#fff;color:#0f1a33}
+@media print{#langBar{display:none}}
+</style>
+<div id="langBar" role="group" aria-label="Langue">
+  <button data-lang="fr">FR</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
+</div>
+<script>
+(function () {
+  var D = {
+    "Contrôle de conformité ГОСТ": { en: "GOST compliance check", ru: "Проверка соответствия ГОСТ" },
+    "Essai :": { en: "Trial:", ru: "Пробный доступ:" },
+    "Contrôle automatique du manuscrit": { en: "Automatic manuscript check", ru: "Автоматическая проверка рукописи" },
+    "Votre chapitre est-il conforme": { en: "Is your chapter compliant", ru: "Соответствует ли ваша глава" },
+    "avant de le rendre ?": { en: "before you submit it?", ru: "требованиям перед сдачей?" },
+    "Collez un chapitre ou déposez un fichier Word : l'application vérifie les conclusions de chapitre et la conclusion générale,": {
+      en: "Paste a chapter or drop a Word file: the app checks chapter conclusions and the general conclusion,",
+      ru: "Вставьте главу или загрузите файл Word: приложение проверяет выводы по главам и общее заключение," },
+    "l'appareil de notes, la bibliographie, le registre et la terminologie russe, puis rend un rapport daté.": {
+      en: "the footnotes, the bibliography, register and Russian terminology, then issues a dated report.",
+      ru: "сноски, библиографию, регистр и русскую терминологию, затем выдаёт отчёт с датой." },
+    "Conclusion à la fin de chaque chapitre": { en: "A conclusion at the end of each chapter", ru: "Вывод в конце каждой главы" },
+    "Notes complètes, jamais « Ibid. »": { en: "Full footnotes, never “Ibid.”", ru: "Полные сноски, без «Ibid.»" },
+    "Registre impersonnel": { en: "Impersonal register", ru: "Безличный стиль изложения" },
+    "Texte à contrôler": { en: "Text to check", ru: "Текст для проверки" },
+    "aucun fichier": { en: "no file", ru: "файл не выбран" },
+    "Analyser le texte": { en: "Analyse the text", ru: "Проверить текст" },
+    "Importer un .docx": { en: "Import a .docx", ru: "Загрузить .docx" },
+    "Exemple": { en: "Sample", ru: "Пример" },
+    "Effacer": { en: "Clear", ru: "Очистить" },
+    "Activer": { en: "Activate", ru: "Активировать" },
+    "Démonstration : la clé": { en: "Demo: the key", ru: "Демо: ключ" },
+    "débloque le contrôle illimité.": { en: "unlocks unlimited checks.", ru: "открывает неограниченные проверки." },
+    "Rapport": { en: "Report", ru: "Отчёт" },
+    "Aucun contrôle lancé.": { en: "No check run yet.", ru: "Проверка ещё не запускалась." },
+    "Le rapport apparaît ici : note sur 100, tableau par paragraphe, points à corriger.": {
+      en: "The report appears here: score out of 100, table per paragraph, points to fix.",
+      ru: "Здесь появится отчёт: оценка из 100, таблица по абзацам, замечания." },
+    "Réf.": { en: "Ref.", ru: "№" },
+    "Section": { en: "Section", ru: "Раздел" },
+    "Mots": { en: "Words", ru: "Слова" },
+    "Conclusion": { en: "Conclusion", ru: "Вывод" },
+    "Notes": { en: "Notes", ru: "Сноски" },
+    "Points": { en: "Issues", ru: "Замечания" },
+    "Télécharger le rapport (.docx)": { en: "Download the report (.docx)", ru: "Скачать отчёт (.docx)" },
+    "Version imprimable": { en: "Printable version", ru: "Версия для печати" },
+    "Tarifs": { en: "Pricing", ru: "Тарифы" },
+    "Le contrôle est vendu à l'usage ou à l'abonnement. Aucune donnée de manuscrit n'est conservée : tout s'exécute dans le navigateur.": {
+      en: "The check is sold per use or by subscription. No manuscript data is stored: everything runs in the browser.",
+      ru: "Проверка продаётся за использование или по подписке. Данные рукописи не сохраняются: всё работает в браузере." },
+    "Commencé": { en: "Start", ru: "Начать" },
+    "Commencer": { en: "Start", ru: "Начать" },
+    "Étudiant": { en: "Student", ru: "Студент" },
+    "Cabinet / faculté": { en: "Firm / faculty", ru: "Организация / вуз" },
+    "Contrôles illimités": { en: "Unlimited checks", ru: "Неограниченные проверки" },
+    "Chapitres jusqu'à 40 000 mots": { en: "Chapters up to 40,000 words", ru: "Главы до 40 000 слов" },
+    "Rapport daté pour le directeur": { en: "Dated report for the supervisor", ru: "Отчёт с датой для руководителя" },
+    "Résiliable en un clic": { en: "Cancel in one click", ru: "Отмена в один клик" },
+    "Payer et recevoir une clé": { en: "Pay and get a key", ru: "Оплатить и получить ключ" },
+    "Payer 5 postes": { en: "Pay for 5 seats", ru: "Оплатить 5 мест" },
+    "5 postes": { en: "5 seats", ru: "5 рабочих мест" },
+    "Modèles de normes personnalisés": { en: "Custom standard templates", ru: "Настраиваемые шаблоны норм" },
+    "Historique des contrôles": { en: "Check history", ru: "История проверок" },
+    "Rapport Word complet": { en: "Full Word report", ru: "Полный отчёт Word" },
+    "Sans inscription": { en: "No sign-up", ru: "Без регистрации" },
+    "Paiement": { en: "Payment", ru: "Оплата" },
+    "Fermer": { en: "Close", ru: "Закрыть" },
+    "Choisissez le canal, indiquez la référence, envoyez la preuve.": {
+      en: "Choose the channel, quote the reference, send the proof.", ru: "Выберите канал, укажите номер, пришлите подтверждение." }
+  };
+  var PAT = [
+    [/^(\d+) mots?$/, { en: "$1 words", ru: "$1 сл." }],
+    [/^(\d+) caract[èe]res?$/, { en: "$1 characters", ru: "$1 симв." }],
+    [/^(\d+) paragraphes?$/, { en: "$1 paragraphs", ru: "$1 абз." }],
+    [/^(\d+) contrôles?$/, { en: "$1 checks", ru: "$1 проверок" }]
+  ];
+  var nodes = [], phs = [];
+  function collect() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p = n.parentNode;
+        if (p && /^(SCRIPT|STYLE|CODE)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) if (!n._fr) { n._fr = n.nodeValue; nodes.push(n); }
+    var fields = document.querySelectorAll("textarea,input");
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (f.placeholder && !f._frph) { f._frph = f.placeholder; phs.push(f); }
+    }
+  }
+  function tr(s) {
+    var t = s.trim();
+    if (D[t]) return s.replace(t, D[t][lang]);
+    for (var i = 0; i < PAT.length; i++) {
+      var m = t.match(PAT[i][0]);
+      if (m) return s.replace(t, PAT[i][1][lang].replace("$1", m[1]));
+    }
+    return null;
+  }
+  var lang = "fr";
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = l;
+    for (var i = 0; i < nodes.length; i++) nodes[i].nodeValue = nodes[i]._fr;
+    for (var j = 0; j < phs.length; j++) phs[j].placeholder = phs[j]._frph;
+    if (l !== "fr") {
+      for (var k = 0; k < nodes.length; k++) {
+        var v = tr(nodes[k].nodeValue);
+        if (v !== null) nodes[k].nodeValue = v;
+      }
+      for (var m = 0; m < phs.length; m++) {
+        var pv = tr(phs[m].placeholder);
+        if (pv !== null) phs[m].placeholder = pv;
+      }
+    }
+    var bs = document.querySelectorAll("#langBar button");
+    for (var b = 0; b < bs.length; b++) bs[b].className = bs[b].getAttribute("data-lang") === l ? "on" : "";
+    try { localStorage.setItem("vkr_lang", l); } catch (e) {}
+  }
+  function boot() {
+    collect();
+    var want = null;
+    try { want = localStorage.getItem("vkr_lang"); } catch (e) {}
+    if (!want) {
+      var nl = (navigator.language || "fr").slice(0, 2);
+      want = nl === "ru" ? "ru" : nl === "en" ? "en" : "fr";
+    }
+    apply(want);
+    var bs = document.querySelectorAll("#langBar button");
+    for (var i = 0; i < bs.length; i++) bs[i].addEventListener("click", function () {
+      apply(this.getAttribute("data-lang"));
+    });
+    var out = document.getElementById("out");
+    if (out && window.MutationObserver) new MutationObserver(function () { collect(); apply(lang); }).observe(out, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); }); }
+</script>
+</body>
+</html>
